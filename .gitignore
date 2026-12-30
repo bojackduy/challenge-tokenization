@@ -21,3 +21,9 @@ node_modules
 
 # cli
 dist
+soljson*.js
+.challenge-ai/
+
+# foundry deploy artifacts
+packages/foundry/broadcast/
+packages/foundry/deployments/11155111.json

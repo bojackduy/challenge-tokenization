@@ -24,11 +24,15 @@ async function createKeystore() {
       process.exit(1);
     }
 
-    const privateKey = newWalletResult.stdout
-      .split("\n")
-      .find((line) => line.includes("Private key:"))
-      ?.split(":")[1]
-      ?.trim();
+    // Older cast prints "Private key: 0x..." on stdout; newer cast (>=1.8) prints
+    // "<address>\t<privateKey>" on stdout and the labeled lines on stderr.
+    const castOutput = `${newWalletResult.stdout}\n${newWalletResult.stderr}`;
+    const privateKey =
+      castOutput
+        .split("\n")
+        .find((line) => line.includes("Private key:"))
+        ?.split(":")[1]
+        ?.trim() || castOutput.match(/0x[0-9a-fA-F]{64}/)?.[0];
 
     if (!privateKey) {
       console.error("\n❌ Could not extract private key from output");
